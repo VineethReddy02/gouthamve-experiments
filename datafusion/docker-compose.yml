@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse_nyc_taxi
+    ports:
+      - "8123:8123"  # HTTP interface
+      - "9000:9000"  # Native TCP protocol
+    volumes:
+      - ./data:/var/lib/clickhouse/user_files
+      - ./clickhouse:/docker-entrypoint-initdb.d
+      - clickhouse_data:/var/lib/clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+
+volumes:
+  clickhouse_data:
