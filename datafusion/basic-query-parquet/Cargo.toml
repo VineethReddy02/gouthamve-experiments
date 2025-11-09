@@ -1,0 +1,42 @@
+[package]
+name = "basic-query-parquet"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Core Vortex crates
+vortex = "0.54"
+vortex-array = "0.54"
+vortex-dtype = "0.54"
+vortex-file = "0.54"
+vortex-datafusion = "0.54"
+
+# DataFusion and Arrow
+datafusion = "50"
+arrow = "56"
+arrow-array = "56"
+arrow-schema = "56"
+parquet = "56"
+
+# Async runtime (required for Vortex file I/O)
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# CLI arguments
+clap = { version = "4", features = ["derive"] }
+
+[[bin]]
+name = "convert"
+path = "src/bin/convert.rs"
+
+[[bin]]
+name = "run-queries"
+path = "src/bin/run-queries.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
